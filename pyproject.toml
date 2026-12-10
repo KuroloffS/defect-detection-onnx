@@ -1,0 +1,19 @@
+[project]
+name = "defect-detection-onnx"
+version = "0.1.0"
+description = "Defect classifier (PyTorch, transfer learning) exported to ONNX and quantized to INT8 for fast CPU inference"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning", "ignore::FutureWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
